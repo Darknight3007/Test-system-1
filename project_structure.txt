@@ -1,0 +1,105 @@
+Test-system-1/
+├── backend
+│   ├── seed.py
+│   ├── services
+│   │   ├── ai-ml-service
+│   │   │   ├── Dockerfile
+│   │   │   ├── app
+│   │   │   │   ├── analytics.py
+│   │   │   │   ├── embeddings.py
+│   │   │   │   ├── main.py
+│   │   │   │   ├── pipeline.py
+│   │   │   │   ├── prediction_engine.py
+│   │   │   │   ├── question_gen.py
+│   │   │   │   ├── recommendations.py
+│   │   │   │   ├── reporting.py
+│   │   │   │   └── vector_store.py
+│   │   │   └── requirements.txt
+│   │   ├── core-api
+│   │   │   ├── .env
+│   │   │   ├── .gitkeep
+│   │   │   ├── Dockerfile
+│   │   │   ├── app
+│   │   │   │   ├── api
+│   │   │   │   │   ├── deps.py
+│   │   │   │   │   └── routes
+│   │   │   │   │       ├── academics.py
+│   │   │   │   │       ├── ai.py
+│   │   │   │   │       ├── analytics.py
+│   │   │   │   │       ├── attendance.py
+│   │   │   │   │       ├── auth.py
+│   │   │   │   │       ├── students.py
+│   │   │   │   │       └── upload.py
+│   │   │   │   ├── core
+│   │   │   │   │   ├── config.py
+│   │   │   │   │   └── security.py
+│   │   │   │   ├── db
+│   │   │   │   │   ├── database.py
+│   │   │   │   │   └── seed.py
+│   │   │   │   ├── main.py
+│   │   │   │   ├── models
+│   │   │   │   │   └── models.py
+│   │   │   │   ├── schemas
+│   │   │   │   │   └── schemas.py
+│   │   │   │   └── services
+│   │   │   │       └── ai_service.py
+│   │   │   ├── insighted.db
+│   │   │   └── requirements.txt
+│   │   └── worker
+│   │       ├── Dockerfile
+│   │       ├── app
+│   │       │   └── main.py
+│   │       └── requirements.txt
+│   └── shared
+│       └── .gitkeep
+├── docker-compose.yml
+├── frontend
+│   ├── .gitignore
+│   ├── README.md
+│   ├── Readme.md'
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── App.css
+│   │   ├── App.tsx
+│   │   ├── api.ts
+│   │   ├── assets
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components
+│   │   │   ├── Layout.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── SpeechContextor.tsx
+│   │   │   ├── StatCard.tsx
+│   │   │   └── VoiceVisualizer.tsx
+│   │   ├── hooks
+│   │   │   └── useVoiceRecognition.ts
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   └── pages
+│   │       ├── AcademicDashboard.tsx
+│   │       ├── AttendanceScheduling.tsx
+│   │       ├── Dashboard.tsx
+│   │       ├── DocumentUpload.tsx
+│   │       ├── Landing.tsx
+│   │       ├── LiveSessions.tsx
+│   │       ├── Notes.tsx
+│   │       ├── RoleSelection.tsx
+│   │       ├── StudentDashboard.tsx
+│   │       ├── Students.tsx
+│   │       └── VoiceIntelligence.tsx
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
+├── package-lock.json
+└── wasttestdata
+    ├── 1.pdf
+    └── T_Joint_Welding_Report.pdf

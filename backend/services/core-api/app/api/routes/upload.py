@@ -31,6 +31,11 @@ async def upload_document(
         "filename": file_record.filename
     }
 
+@router.get("/documents")
+async def get_documents(db: Session = Depends(get_db)):
+    files = db.query(UploadedFile).all()
+    return files
+
 @router.post("/voice")
 async def upload_voice(
     file: UploadFile = File(...),

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, FileUp, Mic, Calendar, BrainCircuit, LogOut, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Users, FileUp, Calendar, BrainCircuit, LogOut, FileText } from 'lucide-react';
 
 export const Sidebar = () => {
   const navItems = [
@@ -8,8 +8,7 @@ export const Sidebar = () => {
     { name: 'Students', path: '/students', icon: Users },
     { name: 'Academic Records', path: '/academics', icon: BrainCircuit },
     { name: 'Upload Reports', path: '/upload', icon: FileUp },
-    { name: 'Voice Intelligence', path: '/voice', icon: Mic },
-    { name: 'Live AI Session', path: '/live', icon: Sparkles },
+    { name: 'Notes', path: '/notes', icon: FileText },
     { name: 'Attendance Intelligence', path: '/attendance', icon: Calendar },
   ];
 

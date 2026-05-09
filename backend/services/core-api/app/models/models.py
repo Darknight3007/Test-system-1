@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, Boolean, ForeignKey, DateTime, Text
+from sqlalchemy import Column, Integer, String, Float, Boolean, ForeignKey, DateTime, Text, JSON
 from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
 from app.db.database import Base
@@ -94,3 +94,56 @@ class AcademicRecord(Base):
     language = Column(Float, default=0.0)
     
     student = relationship("Student", back_populates="academics")
+
+# --- New Models for Analytics and RAG ---
+
+class Subject(Base):
+    __tablename__ = "subjects"
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, unique=True, nullable=False)
+
+class PDFChunk(Base):
+    __tablename__ = "pdf_chunks"
+    id = Column(Integer, primary_key=True, index=True)
+    note_id = Column(Integer, ForeignKey("uploaded_files.id"), index=True)
+    chunk_index = Column(Integer, nullable=False)
+    content = Column(Text, nullable=False)
+
+class QuestionBank(Base):
+    __tablename__ = "question_bank"
+    id = Column(Integer, primary_key=True, index=True)
+    subject_id = Column(Integer, ForeignKey("subjects.id"), index=True)
+    topic = Column(String, index=True)
+    difficulty = Column(String, index=True) # Easy, Medium, Hard
+    content = Column(JSON, nullable=False) # Stores question, options, correct answer
+
+class TestAttempt(Base):
+    __tablename__ = "test_attempts"
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id"), index=True)
+    score = Column(Float, index=True)
+    answers = Column(JSON) # Student answers vs correct answers
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+class ActivityLog(Base):
+    __tablename__ = "activity_logs"
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id"), index=True)
+    event_type = Column(String, index=True) # login, view_note, take_quiz
+    metadata_json = Column(JSON) # Flexible event data
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+
+class StudentRanking(Base):
+    __tablename__ = "student_rankings"
+    student_id = Column(Integer, ForeignKey("students.id"), primary_key=True)
+    rank = Column(Integer, index=True)
+    percentile = Column(Float)
+    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+class WeakTopicTracking(Base):
+    __tablename__ = "weak_topic_tracking"
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id"), index=True)
+    topic = Column(String, index=True)
+    confidence_score = Column(Float) # How sure the AI is that this is a weak topic
+    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
