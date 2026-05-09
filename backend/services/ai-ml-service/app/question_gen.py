@@ -1,10 +1,8 @@
 from langchain_community.llms import Ollama
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+from langchain_core.prompts import PromptTemplate
 
 # Initialize local LLM via Ollama
 # Assumes Ollama is running locally with llama3 or mistral model
-# This fulfills the "don't use api" and "use Llama 3/Mistral" requirements.
 try:
     print("Initializing local LLM (Ollama - gemma)...")
     llm = Ollama(model="gemma")
@@ -53,12 +51,12 @@ desc_prompt = PromptTemplate(
 
 def generate_questions(context: str, question_type: str = "mcq", difficulty: str = "Medium") -> str:
     if llm is None:
-        return "Error: Local LLM (Ollama) not initialized. Please ensure Ollama is running locally with 'llama3'."
+        return "Error: Local LLM (Ollama) not initialized. Please ensure Ollama is running locally with 'gemma'."
         
     if question_type == "mcq":
-        chain = LLMChain(llm=llm, prompt=mcq_prompt)
+        chain = mcq_prompt | llm
     else:
-        chain = LLMChain(llm=llm, prompt=desc_prompt)
+        chain = desc_prompt | llm
         
-    result = chain.run(context=context, difficulty=difficulty)
+    result = chain.invoke({"context": context, "difficulty": difficulty})
     return result

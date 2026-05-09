@@ -1,6 +1,5 @@
 from langchain_community.llms import Ollama
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+from langchain_core.prompts import PromptTemplate
 
 # Initialize local LLM via Ollama
 try:
@@ -53,6 +52,6 @@ def generate_ai_report(student_name: str, metrics: dict, weak_topics: list) -> s
     if llm is None:
         return "Error: Local LLM (Ollama - gemma) not initialized. Please ensure Ollama is running locally with 'gemma'."
         
-    chain = LLMChain(llm=llm, prompt=report_prompt)
-    result = chain.run(student_name=student_name, metrics=str(metrics), weak_topics=str(weak_topics))
+    chain = report_prompt | llm
+    result = chain.invoke({"student_name": student_name, "metrics": str(metrics), "weak_topics": str(weak_topics)})
     return result

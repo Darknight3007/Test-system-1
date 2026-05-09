@@ -9,3 +9,9 @@ pandas
 numpy
 scikit-learn
 xgboost
+pymupdf
+pytesseract
+Pillow
+langchain
+langchain-community
+ollama
